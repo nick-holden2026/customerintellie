@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SunBoost Sales & Battery Hunter V4.1</title>
+<style>
+:root{--navy:#0f172a;--blue:#2563eb;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--green:#059669;--amber:#d97706;--red:#dc2626;--purple:#7c3aed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(115deg,#0f172a,#1e3a8a);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:40px;height:40px;border-radius:10px;background:#ffffff1f;display:grid;place-items:center;font-size:20px}.brand h1{font-size:17px;margin:0}.brand p{margin:1px 0 0;color:#cbd5e1;font-size:11.5px}.header-right{font-size:12px;color:#e2e8f0}
+nav{display:flex;gap:5px;padding:8px 22px;background:#fff;border-bottom:1px solid var(--line);overflow:auto;position:sticky;top:0;z-index:10}
+nav button{border:0;background:transparent;padding:8px 12px;border-radius:8px;color:#475569;white-space:nowrap;font-weight:600;display:flex;align-items:center;gap:6px}
+nav button:hover{background:#f1f5f9;color:#0f172a}
+nav button.active{background:#eff6ff;color:#1d4ed8}
+.badge{background:#e2e8f0;color:#334155;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:700}
+nav button.active .badge{background:#dbeafe;color:#1d4ed8}
+.badge.hot{background:#fee2e2;color:#b91c1c}
+main{max-width:1660px;margin:auto;padding:18px 22px 60px}.page{display:none}.page.active{display:block}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.head h2{margin:0;font-size:19px}.muted{color:var(--muted);font-size:12.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:15px;box-shadow:0 1px 3px #0f172a05}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:11px}
+.kpi{padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:11px;cursor:pointer;transition:all .12s}
+.kpi:hover{border-color:#60a5fa;transform:translateY(-1px)}
+.kpi .v{font-size:23px;font-weight:800;color:#0f172a}.kpi .l{color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}.kpi small{display:block;font-size:11px;color:#64748b;margin-top:3px}
+.btn{border:1px solid #cbd5e1;background:#fff;color:#1e293b;padding:7px 12px;border-radius:8px;font-weight:600;font-size:12.5px;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{background:#f8fafc}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:#1d4ed8}
+.btn.danger{color:var(--red);border-color:#fecaca}.btn.good{color:var(--green);border-color:#a7f3d0}
+.btn.sm{padding:4px 8px;font-size:11.5px;border-radius:6px}
+.btnrow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+label{display:block;font-size:11.5px;font-weight:600;color:#475569;margin:0 0 4px}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;color:#0f172a;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#3b82f6;box-shadow:0 0 0 3px #3b82f61a}
+.filters{display:grid;grid-template-columns:2.2fr repeat(5,minmax(120px,1fr));gap:8px;margin-bottom:11px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:68vh}
+table{border-collapse:collapse;width:100%;min-width:1180px;font-size:12.5px}
+th{position:sticky;top:0;background:#f1f5f9;color:#475569;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;z-index:2;border-bottom:1px solid var(--line)}
+th,td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+tbody tr:hover{background:#f8fafc}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;background:#f1f5f9;color:#475569;white-space:nowrap}
+.tag.solar{background:#fef3c7;color:#b45309}.tag.both{background:#d1fae5;color:#065f46}.tag.battery{background:#dbeafe;color:#1e40af}
+.tag.green{background:#d1fae5;color:#065f46}.tag.amber{background:#fef3c7;color:#b45309}.tag.red{background:#fee2e2;color:#b91c1c}.tag.purple{background:#ede9fe;color:#5b21b6}
+.pill{display:inline-block;border-radius:5px;padding:1px 6px;margin:1px 2px 1px 0;font-size:11px;border:1px solid #e2e8f0;background:#f8fafc}
+.pill.p{background:#fef9c3;border-color:#fde047;color:#854d0e}
+.pill.i{background:#e0f2fe;border-color:#bae6fd;color:#0369a1}
+.pill.b{background:#dcfce7;border-color:#bbf7d0;color:#15803d;font-weight:600}
+.empty{text-align:center;padding:36px;color:#94a3b8}
+.notice{padding:10px 13px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;color:#1e3a8a;font-size:12.5px}
+.modal{position:fixed;inset:0;background:#0f172a80;display:none;align-items:center;justify-content:center;padding:15px;z-index:30}
+.modal.show{display:flex}.modalbox{background:#fff;border-radius:14px;width:min(940px,100%);max-height:92vh;overflow:auto;padding:20px}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}.modalhead h3{margin:0;font-size:16.5px}
+.close{border:0;background:#f1f5f9;border-radius:8px;padding:5px 10px;font-weight:700}
+.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.span2{grid-column:span 2}.span4{grid-column:1/-1}
+.timeline{border-left:2px solid #cbd5e1;margin:12px 0 0 6px;padding-left:15px}
+.event{margin:0 0 12px;position:relative}.event:before{content:"";position:absolute;left:-21px;top:5px;width:9px;height:9px;border-radius:50%;background:#2563eb}
+.event strong{font-size:12px}.event p{margin:2px 0;color:#475569;font-size:12.5px;white-space:pre-wrap}
+.small{font-size:11.5px;color:var(--muted)}.hidden{display:none!important}
+.toast{position:fixed;right:20px;bottom:20px;background:#0f172a;color:#fff;padding:11px 16px;border-radius:9px;z-index:50;box-shadow:0 10px 25px #0003}
+.sms-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px}
+.char-ok{color:var(--green);font-weight:700}.char-warn{color:var(--red);font-weight:700}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.chip{border:1px solid #cbd5e1;background:#fff;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:600}
+.chip:hover{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+.quick-paste{background:#fff;border:2px dashed #93c5fd;border-radius:12px;padding:14px;margin-bottom:15px}
+@media(max-width:960px){.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">⚡</div>
+    <div>
+      <h1>SunBoost Battery & Referral Hunter <span style="font-size:11px;background:#ffffff25;padding:2px 7px;border-radius:5px">V4.1</span></h1>
+      <p>Instant Solar vs. Battery Detector · 1-Click Upsell & Referral Lists · 535-Char SMS</p>
+    </div>
+  </div>
+  <div class="header-right" id="headerStats">0 Projects Loaded</div>
+</header>
+
+<nav id="nav">
+  <button class="active" data-page="customers">All Customers <span class="badge" id="navCustCount">0</span></button>
+  <button data-page="battery_leads">Pitch Battery (Solar Only) <span class="badge" id="navBatCount">0</span></button>
+  <button data-page="referral_leads">Pitch Referral (Has Both) <span class="badge" id="navRefCount">0</span></button>
+  <button data-page="bottlenecks">Chase Active Docs <span class="badge hot" id="navBotCount">0</span></button>
+  <button data-page="followups">Callbacks Due <span class="badge" id="navDueCount">0</span></button>
+  <button data-page="settings">Backup & Settings</button>
+</nav>
+
+<main>
+  <div class="quick-paste" id="quickPasteBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div>
+        <b style="font-size:13.5px;color:#1e3a8a">📋 Paste CRM Rows Here (Auto-Detects Solar Only vs. Solar + Battery)</b>
+        <span class="small" style="margin-left:8px" id="parseInfo">Copy directly from SunBoost CRM table and paste below.</span>
+      </div>
+      <div class="btnrow">
+        <button class="btn sm" onclick="togglePasteArea()">Hide / Show Paste Box</button>
+        <button class="btn sm good" onclick="exportXlsx('all')">⬇ Download Full Excel</button>
+      </div>
+    </div>
+    <div id="pasteInner" style="margin-top:9px">
+      <textarea id="rawInput" spellcheck="false" style="min-height:95px;font-family:monospace;font-size:12px" placeholder="Paste your CRM data here (e.g. SB530463 or SA108707...)"></textarea>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn primary" id="importDirectBtn">⚡ Parse & Import Now</button>
+        <button class="btn" id="previewBtn">Preview First</button>
+        <button class="btn" id="clearPaste">Clear</button>
+      </div>
+      <div id="preview" class="hidden" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="grid" id="topKpis" style="margin-bottom:15px"></div>
+
+  <!-- PAGE 1: ALL CUSTOMERS -->
+  <section class="page active" id="page-customers">
+    <div class="card">
+      <div class="head">
+        <div><h2>Customer & System Directory</h2><div class="muted">Filter instantly by Solar Only, Solar + Battery, State, Status, or Opportunity.</div></div>
+        <div class="btnrow">
+          <button class="btn" onclick="exportXlsx('filtered')">⬇ Export Current View to Excel</button>
+          <button class="btn primary" onclick="openCustomer()">＋ Add Manually</button>
+        </div>
+      </div>
+      <div class="filters">
+        <input id="custSearch" placeholder="🔍 Search name, SB/SA#, street, suburb, inverter, battery…">
+        <select id="custType">
+          <option value="">All Systems (Solar / Battery)</option>
+          <option value="solar_only">☀ Solar Only (No Battery)</option>
+          <option value="solar_battery">☀+🔋 Solar + Battery</option>
+          <option value="battery_only">🔋 Battery Only</option>
+          <option value="none">❓ Unclear / Check</option>
+        </select>
+        <select id="custOpp">
+          <option value="">All Actions / Opportunities</option>
+          <option value="Battery upgrade">🔋 Chase for Battery</option>
+          <option value="Referral">🤝 Chase for Referral</option>
+          <option value="Chase Active Deal">📄 Chase Active Docs</option>
+          <option value="Solar add-on">☀ Chase for Solar</option>
+        </select>
+        <select id="custStatus"><option value="">All CRM Statuses</option></select>
+        <select id="custState"><option value="">All States</option></select>
+        <select id="custStage"><option value="">All Call Stages</option></select>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Customer / Project#</th><th>Address</th><th>Has Battery?</th><th>System & Products</th><th>CRM Status / Reason</th><th>Recommended Action</th><th>Call Stage / Next</th><th>Quick Actions</th></tr></thead>
+          <tbody id="customerRows"></tbody>
+        </table>
+      </div>
+      <div class="small" id="customerCount" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: PITCH BATTERY -->
+  <section class="page" id="page-battery_leads">
+    <div class="card">
+      <div class="head">
+        <div><h2>🔋 Solar-Only Customers — Chase for Battery</h2><div class="muted">Customers who have Solar Panels ONLY (0 kWh battery & no battery module detected).</div></div>
+        <button class="btn" onclick="exportXlsx('battery')">⬇ Export Battery Leads Excel</button>
+      </div>
+      <div class="filters" style="grid-template-columns:2fr 1fr 1fr 1fr">
+        <input id="batSearch" placeholder="Search name, suburb, inverter…">
+        <select id="batHybrid">
+          <option value="">All Inverter Types</option>
+          <option value="yes">Hybrid Inverter (Easy Battery Add-On)</option>
+          <option value="no">String Inverter</option>
+        </select>
+        <select id="batState"><option value="">All States</option></select>
+        <select id="batStage"><option value="">All Stages</option></select>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Customer / Project#</th><th>Suburb / State</th><th>Solar Size & Inverter</th><th>Battery Pitch Angle</th><th>Call Stage</th><th>Next Follow-up</th><th>Outreach</th></tr></thead>
+          <tbody id="batRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: PITCH REFERRAL -->
+  <section class="page" id="page-referral_leads">
+    <div class="card">
+      <div class="head">
+        <div><h2>🤝 Solar + Battery Customers — Chase for Referral</h2><div class="muted">Customers who already have BOTH Solar + Battery (or completed battery installs) — ideal for referral bonuses.</div></div>
+        <button class="btn" onclick="exportXlsx('referral')">⬇ Export Referral Leads Excel</button>
+      </div>
+      <div class="filters" style="grid-template-columns:2fr 1fr 1fr 1fr">
+        <input id="refSearch" placeholder="Search name, suburb, battery model…">
+        <select id="refStatus"><option value="">All Statuses (Closed / Active)</option></select>
+        <select id="refState"><option value="">All States</option></select>
+        <select id="refStage"><option value="">All Stages</option></select>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Customer / Project#</th><th>Suburb / State</th><th>System & Battery</th><th>CRM Status</th><th>Call Stage</th><th>Next Follow-up</th><th>Outreach</th></tr></thead>
+          <tbody id="refRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: ACTIVE BOTTLENECKS -->
+  <section class="page" id="page-bottlenecks">
+    <div class="card">
+      <div class="head">
+        <div><h2>📄 Active Deals Stalled (Chase Docs / Meter / Verification)</h2><div class="muted">Active jobs that need customer action before installation can proceed.</div></div>
+        <button class="btn" onclick="exportXlsx('bottlenecks')">⬇ Export Bottlenecks Excel</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Customer / Project#</th><th>Active Date</th><th>System & Price</th><th>Waiting On (Reason / Issue)</th><th>Call Stage</th><th>Next Follow-up</th><th>Outreach</th></tr></thead>
+          <tbody id="botRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: FOLLOWUPS -->
+  <section class="page" id="page-followups">
+    <div class="card">
+      <div class="head">
+        <div><h2>📅 Scheduled Callbacks & Untouched Leads</h2><div class="muted">Sorted by earliest due date first.</div></div>
+        <button class="btn" onclick="exportXlsx('followups')">⬇ Export Follow-ups Excel</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Due Date</th><th>Customer / Project#</th><th>System</th><th>Action / Opportunity</th><th>Stage</th><th>Last Note</th><th>Outreach</th></tr></thead>
+          <tbody id="followRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: SETTINGS -->
+  <section class="page" id="page-settings">
+    <div class="card">
+      <h3>Your SMS Signature</h3>
+      <div class="formgrid" style="grid-template-columns:1fr 1fr">
+        <div class="field"><label>Your Name</label><input id="repNameInput" value="Clay"></div>
+        <div class="field"><label>Company</label><input id="compNameInput" value="SunBoost"></div>
+      </div>
+      <button class="btn primary" style="margin-top:10px" onclick="saveProfile()">Save Name</button>
+    </div>
+    <div class="card">
+      <h3>Backup & Restore</h3>
+      <div class="btnrow">
+        <button class="btn primary" onclick="backupJSON()">⬇ Download Backup (.json)</button>
+        <label class="btn" style="margin:0;cursor:pointer">⬆ Restore Backup<input id="restoreFile" type="file" accept=".json" hidden></label>
+        <button class="btn danger" onclick="clearAllData()">Delete All Data</button>
+      </div>
+      <p class="small" id="storageInfo" style="margin-top:10px"></p>
+    </div>
+  </section>
+</main>
+
+<!-- CUSTOMER MODAL -->
+<div class="modal" id="customerModal">
+  <div class="modalbox">
+    <div class="modalhead"><h3 id="customerModalTitle">Customer Details</h3><button class="close" onclick="closeModal('customerModal')">✕</button></div>
+    <div id="customerModalBody"></div>
+  </div>
+</div>
+
+<!-- ACTIVITY & SMS MODAL -->
+<div class="modal" id="activityModal">
+  <div class="modalbox">
+    <div class="modalhead"><h3 id="activityTitle">SMS & Call Log</h3><button class="close" onclick="closeModal('activityModal')">✕</button></div>
+    <div id="activityBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(()=>{'use strict';
+const DBKEY='sunboost_ci_v2_db', PROFKEY='sunboost_ci_profile_v3';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=(n)=>{let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const stamp=()=>new Date().toISOString().replace(/[:.]/g,'-');
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+
+const db={customers:[],meta:{createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}};
+let profile={repName:'Clay',company:'SunBoost'};
+let currentFilteredRows=[];
+
+const stages=['Not contacted','SMS Sent','Contacted','No answer','Interested','Callback required','Quoted','Converted','Not interested','Do not contact'];
+const systemLabel={solar_only:'Solar Only',solar_battery:'Solar + Battery',battery_only:'Battery Only',none:'Check Data'};
+
+function toast(s){let t=$('#toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(t._tid);t._tid=setTimeout(()=>t.classList.add('hidden'),3200)}
+window.togglePasteArea=()=>$('#pasteInner').classList.toggle('hidden');
+
+function save(){
+  db.meta.updatedAt=new Date().toISOString();
+  try{localStorage.setItem(DBKEY,JSON.stringify(db));updateStorage()}
+  catch(e){toast('Storage full! Download backup.')}
+}
+
+function saveProfile(){
+  profile.repName=$('#repNameInput').value.trim()||'Clay';
+  profile.company=$('#compNameInput').value.trim()||'SunBoost';
+  localStorage.setItem(PROFKEY,JSON.stringify(profile));
+  toast('Saved!');
+}
+window.saveProfile=saveProfile;
+
+function load(){
+  try{let p=localStorage.getItem(PROFKEY);if(p)profile=Object.assign(profile,JSON.parse(p));$('#repNameInput').value=profile.repName;$('#compNameInput').value=profile.company}catch{}
+  try{
+    let x=localStorage.getItem(DBKEY);
+    if(x){let d=JSON.parse(x);if(d&&Array.isArray(d.customers)){db.customers=d.customers;db.meta=d.meta||db.meta}}
+  }catch{}
+  updateStorage();
+}
+
+function parseDate(s){
+  let m=/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(s||'');
+  if(!m)return '';
+  let idx=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase());
+  if(idx<0)return '';
+  let d=new Date(Date.UTC(+m[3],idx,+m[1]));
+  return isNaN(d)?'':d.toISOString().slice(0,10);
+}
+
+// FIXED: Now accepts both SB and SA prefixes
+const PROJ=/^(?:SB|SA)\d{4,}[A-Z0-9]*$/i;
+const POST=/,\s*(NSW|VIC|QLD|WA|SA|TAS|ACT|NT)\s+(\d{3,4})\s*$/i;
+const DATE=/^\d{1,2}-[A-Za-z]{3}-\d{4}$/;
+const SIZE_PAIR=/(\d+(?:\.\d+)?)\s*kW\s*\+\s*(\d+(?:\.\d+)?)\s*kWh?/i;
+
+function parseAll(text){
+  let tokens=[];
+  String(text).replace(/\r\n?/g,'\n').split('\n').forEach(line=>{
+    line.split('\t').forEach(cell=>{
+      let t=cell.trim();
+      if(t)tokens.push(t);
+    });
+  });
+  let groups=[],cur=null;
+  for(const t of tokens){
+    if(PROJ.test(t)){cur=[t];groups.push(cur)}
+    else if(cur)cur.push(t);
+  }
+  return groups.map(parseRecord).filter(Boolean);
+}
+
+function classifyHardware(qty, model){
+  const m=String(model||'').trim();
+  if(!m || /^\d+$/.test(m) || /^\$/.test(m) || DATE.test(m) || POST.test(m) || SIZE_PAIR.test(m))return null;
+  if(/^(Active|Closed|Cancelled|Pending|On Hold|Metro|Regional|Ready|Docs Wait|Meter Upgrade|Verification|Booked|Complete)$/i.test(m))return null;
+  const disp=`${qty} × ${m}`;
+  if(/(?:JAM\d|SPDG\d|Jin[-\s]|JA-LB|Suno-M10|Tong-TWMNH|Tri-Ver|Ser-S4|Aiko|Can-Hiku|Tiger|Risen|Longi|Jinko|Trina|IEC\s*61215|\b4[0-9]{2}W|\b5[0-9]{2}W)/i.test(m)){
+    return {kind:'panels',qty,model:m,display:disp};
+  }
+  if(/(?:Neovolt-BW-BAT|Neovlt-BAT|BAT-|EQ4800|CQ7-L|CQ6-L|CQ6-S|CQ7-S|Force-H|Sun-25\.6-HV|SMILE-BAT|Powerbox|Sigen-15T|Sof-BTS|Gro-ALP|Gro-APX|ESY-(?:SN-HM|HM-|SH-HM)|Solx|Low-Volt|Pylon|Dyness|BYD|Alpha|SBR\d|Battery)/i.test(m)){
+    return {kind:'batteries',qty,model:m,display:disp};
+  }
+  if(/(?:KH\d|H1-5\.0|Sof-KTLM|Neovolt-(?:5-1P|10-3P|8-3P)|SH10T|Sols-S6|Goo-MS-G3|S6-EH1P|Sig-15-3P|H3-(?:10|15)\.0|SigenStor\s+EC|Gro-(?:SPH|MIN|MOD)|Sof-(?:ESI|HYD|10-)|Foxess|Sun-Res|Neovolt-BW-INV|S6-GR3P|AS4777|AS4447|INV|EH1P|KTLM|HYD|ESI|SPH|MIN-|MOD-|TL3|Gen24|SB-AV|S6-|SH\d|X3-|G3-|FG2|GRS|GRT|Res-|SDT|Inverter)/i.test(m)){
+    return {kind:'inverters',qty,model:m,display:disp};
+  }
+  if(/[0-9]/.test(m) && !/,\s*(Street|St|Road|Rd|Drive|Dr|Court|Ct|Parade|Pde|Boulevard|Blvd|Avenue|Ave|Place|Pl|Lane|Ln|Way|Crescent|Cres|Close|Terrace|Tce|Turn)\b/i.test(m)){
+    return {kind:'other',qty,model:m,display:disp};
+  }
+  return null;
+}
+
+function parseRecord(L){
+  let r={project:(L[0]||'').trim(), rawLines:L.join('\n')},i=1;
+  while(i<L.length&&!L[i])i++;
+  r.name=L[i]||'Unknown';
+
+  let di=-1;
+  for(let k=i;k<Math.min(L.length,i+8);k++)if(DATE.test(L[k])){di=k;break}
+  r.date=di>=0?L[di]:'';r.dateISO=parseDate(r.date);
+
+  let p=-1;
+  for(let k=di>=0?di:i;k<L.length;k++)if(POST.test(L[k])){p=k;break}
+  r.addr1='';r.suburb='';r.state='';r.postcode='';r.rep='';
+  let j;
+  if(p>=0){
+    let between=L.slice(di+1,p).filter(Boolean);
+    if(between.length>=2){r.rep=between[0];r.addr1=between.slice(1).join(', ')}
+    else if(between.length===1){if(/sunboost/i.test(between[0]))r.rep=between[0];else r.addr1=between[0]}
+    let raw=L[p],ci=raw.lastIndexOf(',');
+    r.suburb=(ci>0?raw.slice(0,ci):raw).trim();
+    let m=POST.exec(raw);r.state=m[1].toUpperCase();r.postcode=m[2];j=p+1;
+  }else j=di>=0?di+1:i;
+
+  while(j<L.length&&!L[j])j++;
+  r.market=L[j++]||'';
+  while(j<L.length&&!L[j])j++;
+  r.region=/^(Metro|Regional)$/i.test(L[j]||'')?L[j++]:'';
+
+  let si=-1;
+  r.solar=0;r.battery=0;r.sizeRaw='';
+  for(let k=j;k<L.length;k++){
+    let m=SIZE_PAIR.exec(L[k]);
+    if(m){si=k;r.sizeRaw=L[k];r.solar=+m[1]||0;r.battery=+m[2]||0;break}
+    if(/^\d+(?:\.\d+)?\s*kW$/i.test(L[k]) && k+1<L.length && /^\+?\s*\d+(?:\.\d+)?\s*kWh?$/i.test(L[k+1])){
+      si=k+1;
+      r.solar=parseFloat(L[k])||0;
+      r.battery=parseFloat(L[k+1].replace('+',''))||0;
+      r.sizeRaw=`${r.solar}kW + ${r.battery}kWh`;
+      break;
+    }
+  }
+
+  const products={panels:[],inverters:[],batteries:[],other:[]};
+  const startScan=p>=0?p+1:i+1;
+  for(let k=startScan;k<L.length;k++){
+    if(k===si)continue;
+    const tok=L[k];
+    if(/^\d{1,3}$/.test(tok) && k+1<L.length){
+      const item=classifyHardware(+tok, L[k+1]);
+      if(item){products[item.kind].push(item.display);k++;continue}
+    }
+    const mSingle=/^(\d{1,3})\s+(.+)$/.exec(tok);
+    if(mSingle){
+      const item=classifyHardware(+mSingle[1], mSingle[2]);
+      if(item){products[item.kind].push(item.display);continue}
+    }
+    const itemNoQty=classifyHardware(1, tok);
+    if(itemNoQty && tok!==r.market && tok!==r.region){
+      products[itemNoQty.kind].push(itemNoQty.display);
+    }
+  }
+
+  r.products=products;
+  r.panelModel=products.panels.join('; ');
+  r.inverter=products.inverters.join('; ');
+  r.batteryModel=products.batteries.join('; ');
+  r.otherProducts=products.other.join('; ');
+
+  r.price='';r.payment='';r.status='';r.reason='';r.issue='';r.action='';r.batFlag='';
+  if(si>=0){
+    let tail=L.slice(si+1);
+    let t=(tail[0]&&/^\d+$/.test(tail[0]))?1:0;
+    let money=[];
+    while(t<tail.length&&/^\$/.test(tail[t]||''))money.push(tail[t++]);
+    r.price=money[0]||'';r.payment=money[1]||'';
+    let rest=tail.slice(t);
+    r.status=rest[0]||'';
+    r.reason=rest[1]||'';
+    r.issue=rest[2]||'';
+    if(rest.length>0 && /^[1-9]$/.test(rest[rest.length-1])){
+      r.batFlag=rest[rest.length-1];
+    }
+  }
+
+  const hasSolar = r.solar > 0 || products.panels.length > 0;
+  const hasBattery = r.battery > 0 || products.batteries.length > 0 || r.batFlag === '1';
+
+  r.type = (hasSolar && hasBattery) ? 'solar_battery'
+         : hasSolar ? 'solar_only'
+         : hasBattery ? 'battery_only'
+         : 'none';
+  return r;
+}
+
+function normKey(c){
+  let n=(c.name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  let a=(c.suburb||c.addr1||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  return n&&a?`${n}|${a}`:'';
+}
+function getHouseholdRecords(c){
+  let k=normKey(c);
+  return k?db.customers.filter(x=>normKey(x)===k):[c];
+}
+function effectiveType(c){
+  if(c.manualType)return c.manualType;
+  let fam=getHouseholdRecords(c);
+  let hasSol=fam.some(x=>x.type==='solar_only'||x.type==='solar_battery');
+  let hasBat=fam.some(x=>x.type==='battery_only'||x.type==='solar_battery');
+  if(hasSol&&hasBat)return 'solar_battery';
+  if(hasSol)return 'solar_only';
+  if(hasBat)return 'battery_only';
+  return c.type||'none';
+}
+
+function isActiveBottleneck(c){
+  let s=(c.status||'').toLowerCase();
+  let r=(c.reason||'').toLowerCase();
+  return s==='active' && r && r!=='ready';
+}
+
+function isHybridInverter(c){
+  return /(kh\d|h1-|neovolt|sh10t|s6-eh1p|h3-|sigenstor|gro-sph|sof-esi|sof-hyd|foxess-fg2|hybrid|gen24)/i.test(c.inverter||'');
+}
+
+function opportunity(c){
+  if(c.manualOpp)return c.manualOpp;
+  if(isActiveBottleneck(c))return 'Chase Active Deal';
+  let t=effectiveType(c);
+  if(t==='solar_only')return 'Battery upgrade';
+  if(t==='solar_battery')return 'Referral';
+  if(t==='battery_only')return 'Solar add-on';
+  return 'Review data';
+}
+
+function firstName(c){return (c.name||'there').trim().split(/\s+/)[0]}
+
+function buildSmsTemplates(c){
+  const fn=firstName(c), sub=c.suburb||'your area', rep=profile.repName||'Clay', comp=profile.company||'SunBoost';
+  const op=opportunity(c), inv=c.inverter?c.inverter.replace(/^\d+\s*×\s*/,''):'', hyb=isHybridInverter(c);
+  const list={};
+  if(op==='Battery upgrade'){
+    list['Battery Upgrade Pitch']=hyb
+      ? `Hi ${fn}, it's ${rep} from ${comp}. Hope your ${c.solar||''}kW solar in ${sub} is going great! Since you have a hybrid-ready inverter (${inv||'battery-ready'}), we can add a battery easily without replacing your inverter & slash night bills. Want me to text current battery rebate pricing?`
+      : `Hi ${fn}, it's ${rep} from ${comp}. Hope your ${c.solar||''}kW solar in ${sub} is saving you plenty! Lots of our ${sub} customers are adding battery storage now to wipe out evening grid rates & get blackout backup. Would you like a quick quote with current rebates applied?`;
+  }
+  if(op==='Referral'){
+    list['Referral Bonus Pitch']=`Hi ${fn}, it's ${rep} from ${comp}. Just checking in to make sure your solar & battery system in ${sub} is running smoothly! Quick favour — if any neighbours, friends, or family ask about solar or batteries, pass them my number. We pay a referral bonus for every friend who goes ahead. Cheers!`;
+  }
+  if(op==='Chase Active Deal'){
+    list['Chase Missing Docs / Action']=`Hi ${fn}, ${rep} from ${comp} here regarding project ${c.project}. Your order is currently waiting on "${c.reason}"${c.issue?' ('+c.issue+')':''}. Please send those details through when you can so we can lock in your install date ASAP. Let me know if you need any help!`;
+  }
+  if(op==='Solar add-on'){
+    list['Solar Panel Add-On Pitch']=`Hi ${fn}, it's ${rep} from ${comp}. Hope your battery in ${sub} is going strong! Pairing solar panels with your battery lets you charge for free from the sun instead of paying grid rates. Want me to check your roof & send a quick panel add-on quote?`;
+  }
+  list['General Follow-Up']=`Hi ${fn}, it's ${rep} from ${comp} following up on your solar/battery system (${c.project}) in ${sub}. Let me know if you have a quick minute today to chat or if you have any questions!`;
+  return list;
+}
+
+function renderSystemBadge(c){
+  let t=effectiveType(c);
+  if(t==='solar_only')return `<span class="tag solar">☀ Solar Only (No Battery)</span>`;
+  if(t==='solar_battery')return `<span class="tag both">☀+🔋 Has Solar + Battery</span>`;
+  if(t==='battery_only')return `<span class="tag battery">🔋 Battery Only</span>`;
+  return `<span class="tag">❓ Check Data</span>`;
+}
+
+function renderHardwarePills(c){
+  let out=[];
+  if(c.panelModel)out.push(`<span class="pill p">☀ ${esc(c.panelModel)}</span>`);
+  if(c.inverter)out.push(`<span class="pill i">⚡ ${esc(c.inverter)}</span>`);
+  if(c.batteryModel)out.push(`<span class="pill b">🔋 ${esc(c.batteryModel)}</span>`);
+  if(c.otherProducts)out.push(`<span class="pill">📦 ${esc(c.otherProducts)}</span>`);
+  return out.length?out.join(' '):'<span class="small">—</span>';
+}
+
+function showPage(name){
+  $$('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));
+  $$('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));
+  renderPage(name);
+}
+window.showPage=showPage;
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+
+function kpi(v,l,sub='',fn=''){
+  return `<div class="kpi" ${fn?`onclick="${fn}"`:''}><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+}
+
+function renderTopKpis(){
+  let cs=db.customers;
+  let batLeads=cs.filter(c=>effectiveType(c)==='solar_only');
+  let refLeads=cs.filter(c=>effectiveType(c)==='solar_battery');
+  let batOnly=cs.filter(c=>effectiveType(c)==='battery_only');
+  let bots=cs.filter(isActiveBottleneck);
+  let due=cs.filter(c=>c.nextFollow&&c.nextFollow<=today()&&!['Converted','Not interested','Do not contact'].includes(c.stage));
+
+  $('#navCustCount').textContent=cs.length;
+  $('#navBatCount').textContent=batLeads.length;
+  $('#navRefCount').textContent=refLeads.length;
+  $('#navBotCount').textContent=bots.length;
+  $('#navDueCount').textContent=due.length;
+  $('#headerStats').innerHTML=`<b>${cs.length}</b> Total · <b>${batLeads.length}</b> Solar Only · <b>${refLeads.length}</b> Solar+Battery`;
+
+  $('#topKpis').innerHTML=[
+    kpi(cs.length,'Total Projects','All imported records',"filterAll('','')"),
+    kpi(batLeads.length,'☀ Solar Only (Pitch Battery)','No battery detected',"showPage('battery_leads')"),
+    kpi(refLeads.length,'☀+🔋 Has Solar + Battery','Ready for referral chase',"showPage('referral_leads')"),
+    kpi(batOnly.length,'🔋 Battery Only','Pitch solar panels',"filterAll('battery_only','')"),
+    kpi(bots.length,'📄 Active Docs / Meter Wait','Stalled active jobs',"showPage('bottlenecks')"),
+    kpi(due.length,'📅 Callbacks Due Today','Overdue or due today',"showPage('followups')")
+  ].join('');
+}
+
+window.filterAll=(type,opp)=>{
+  showPage('customers');
+  $('#custType').value=type;
+  $('#custOpp').value=opp;
+  renderCustomers();
+};
+
+function fillOptions(id,values){
+  let el=$(id),v=el.value;
+  let first=el.options[0]?el.options[0].text:'All';
+  el.innerHTML=`<option value="">${esc(first)}</option>`+[...new Set(values.filter(Boolean))].sort().map(x=>`<option>${esc(x)}</option>`).join('');
+  el.value=v;
+}
+
+function renderCustomers(){
+  fillOptions('#custStatus',db.customers.map(c=>c.status));
+  fillOptions('#custState',db.customers.map(c=>c.state));
+  fillOptions('#custStage',stages);
+  let q=$('#custSearch').value.toLowerCase(),type=$('#custType').value,opp=$('#custOpp').value,status=$('#custStatus').value,state=$('#custState').value,st=$('#custStage').value;
+
+  let rows=db.customers.filter(c=>
+    (!q||[c.name,c.project,c.addr1,c.suburb,c.postcode,c.batteryModel,c.inverter,c.panelModel,c.reason].join(' ').toLowerCase().includes(q))&&
+    (!type||effectiveType(c)===type)&&
+    (!opp||opportunity(c)===opp)&&
+    (!status||c.status===status)&&
+    (!state||c.state===state)&&
+    (!st||(c.stage||'Not contacted')===st)
+  );
+  currentFilteredRows=rows;
+
+  $('#customerRows').innerHTML=rows.map(c=>{
+    let op=opportunity(c);
+    let opTag=op==='Battery upgrade'?'<span class="tag amber">🔋 Chase for Battery</span>'
+             :op==='Referral'?'<span class="tag green">🤝 Chase for Referral</span>'
+             :op==='Chase Active Deal'?'<span class="tag red">📄 Chase Active Docs</span>'
+             :op==='Solar add-on'?'<span class="tag battery">☀ Chase for Solar</span>'
+             :'<span class="tag">Check Data</span>';
+    return `<tr>
+      <td><b>${esc(c.name)}</b><div class="small">${esc(c.project)} · ${esc(c.date||'')}</div></td>
+      <td>${esc([c.addr1,c.suburb,c.state,c.postcode].filter(Boolean).join(', '))}</td>
+      <td>
+        ${renderSystemBadge(c)}
+        <div class="small" style="margin-top:3px">Solar: <b>${c.solar||0}kW</b> · Bat: <b>${c.battery||0}kWh</b></div>
+      </td>
+      <td>${renderHardwarePills(c)}</td>
+      <td><b>${esc(c.status||'—')}</b><div class="small">${esc(c.reason||'')} ${c.issue?'· '+esc(c.issue):''}</div></td>
+      <td>${opTag}</td>
+      <td><b>${esc(c.stage||'Not contacted')}</b><div class="small">${c.nextFollow?'Due: '+esc(c.nextFollow):''}</div></td>
+      <td>
+        <div class="btnrow">
+          <button class="btn sm primary" onclick="openActivity('${c.id}')">SMS / Log</button>
+          <button class="btn sm" onclick="openCustomer('${c.id}')">Edit</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="8" class="empty">No customers match your filters. Paste CRM data above to start.</td></tr>';
+  $('#customerCount').textContent=`Showing ${rows.length} of ${db.customers.length} records.`;
+}
+['#custSearch','#custType','#custOpp','#custStatus','#custState','#custStage'].forEach(id=>$(id).addEventListener('input',renderCustomers));
+
+function renderBatteryLeads(){
+  fillOptions('#batState',db.customers.map(c=>c.state));
+  fillOptions('#batStage',stages);
+  let q=$('#batSearch').value.toLowerCase(),hyb=$('#batHybrid').value,st=$('#batState').value,stg=$('#batStage').value;
+  let rows=db.customers.filter(c=>effectiveType(c)==='solar_only' &&
+    (!q||[c.name,c.project,c.suburb,c.inverter,c.panelModel].join(' ').toLowerCase().includes(q))&&
+    (!hyb||(hyb==='yes'?isHybridInverter(c):!isHybridInverter(c)))&&
+    (!st||c.state===st)&&
+    (!stg||(c.stage||'Not contacted')===stg)
+  );
+  $('#batRows').innerHTML=rows.map(c=>`
+    <tr>
+      <td><b>${esc(c.name)}</b><div class="small">${esc(c.project)} · ${esc(c.date||'')}</div></td>
+      <td>${esc(c.suburb)}, <b>${esc(c.state)}</b> ${esc(c.postcode)}</td>
+      <td><b>${c.solar||0} kW Solar</b><div style="margin-top:3px">${renderHardwarePills(c)}</div></td>
+      <td>${isHybridInverter(c)?'<span class="tag green">Hybrid-Ready Inverter (Easy Add-On)</span>':'<span class="tag amber">String Inverter (AC / Hybrid Pitch)</span>'}</td>
+      <td>${esc(c.stage||'Not contacted')}</td>
+      <td>${esc(c.nextFollow||'—')}</td>
+      <td><button class="btn sm primary" onclick="openActivity('${c.id}')">Copy Battery SMS & Log</button></td>
+    </tr>`).join('')||'<tr><td colspan="7" class="empty">No Solar-Only customers found.</td></tr>';
+}
+['#batSearch','#batHybrid','#batState','#batStage'].forEach(id=>$(id).addEventListener('input',renderBatteryLeads));
+
+function renderReferralLeads(){
+  let cs=db.customers.filter(c=>effectiveType(c)==='solar_battery');
+  fillOptions('#refStatus',cs.map(c=>c.status));
+  fillOptions('#refState',cs.map(c=>c.state));
+  fillOptions('#refStage',stages);
+  let q=$('#refSearch').value.toLowerCase(),stat=$('#refStatus').value,st=$('#refState').value,stg=$('#refStage').value;
+  let rows=cs.filter(c=>
+    (!q||[c.name,c.project,c.suburb,c.batteryModel].join(' ').toLowerCase().includes(q))&&
+    (!stat||c.status===stat)&&
+    (!st||c.state===st)&&
+    (!stg||(c.stage||'Not contacted')===stg)
+  );
+  $('#refRows').innerHTML=rows.map(c=>`
+    <tr>
+      <td><b>${esc(c.name)}</b><div class="small">${esc(c.project)} · ${esc(c.date||'')}</div></td>
+      <td>${esc(c.suburb)}, <b>${esc(c.state)}</b> ${esc(c.postcode)}</td>
+      <td><b>${c.solar||0}kW + ${c.battery||0}kWh</b><div style="margin-top:3px">${renderHardwarePills(c)}</div></td>
+      <td><b>${esc(c.status||'—')}</b> <span class="small">(${esc(c.reason||'')})</span></td>
+      <td>${esc(c.stage||'Not contacted')}</td>
+      <td>${esc(c.nextFollow||'—')}</td>
+      <td><button class="btn sm primary" onclick="openActivity('${c.id}')">Copy Referral SMS & Log</button></td>
+    </tr>`).join('')||'<tr><td colspan="7" class="empty">No Solar + Battery customers found.</td></tr>';
+}
+['#refSearch','#refStatus','#refState','#refStage'].forEach(id=>$(id).addEventListener('input',renderReferralLeads));
+
+function renderBottlenecks(){
+  let rows=db.customers.filter(isActiveBottleneck);
+  $('#botRows').innerHTML=rows.map(c=>`
+    <tr>
+      <td><b>${esc(c.name)}</b><div class="small">${esc(c.project)} · ${esc(c.suburb)} ${esc(c.state)}</div></td>
+      <td>${esc(c.date||'—')}</td>
+      <td>${renderSystemBadge(c)}<div class="small">${esc(c.price||'')}</div></td>
+      <td><span class="tag red">${esc(c.reason)}</span>${c.issue?`<div class="small">Issue: <b>${esc(c.issue)}</b></div>`:''}</td>
+      <td>${esc(c.stage||'Not contacted')}</td>
+      <td>${esc(c.nextFollow||'—')}</td>
+      <td><button class="btn sm primary" onclick="openActivity('${c.id}')">Chase Docs SMS & Log</button></td>
+    </tr>`).join('')||'<tr><td colspan="7" class="empty">No stalled active deals.</td></tr>';
+}
+
+function renderFollow(){
+  let rows=db.customers.filter(c=>c.nextFollow||!['Converted','Not interested','Do not contact'].includes(c.stage))
+    .sort((a,b)=>(a.nextFollow||'9999').localeCompare(b.nextFollow||'9999'));
+  $('#followRows').innerHTML=rows.map(c=>`
+    <tr>
+      <td><span class="tag ${c.nextFollow&&c.nextFollow<today()?'red':c.nextFollow===today()?'amber':''}">${esc(c.nextFollow||'No date')}</span></td>
+      <td><b>${esc(c.name)}</b><div class="small">${esc(c.project)} · ${esc(c.suburb)}</div></td>
+      <td>${renderSystemBadge(c)}</td>
+      <td><b>${esc(opportunity(c))}</b></td>
+      <td>${esc(c.stage||'Not contacted')}</td>
+      <td class="small">${esc((c.history||[])[0]?.note||c.notes||'—')}</td>
+      <td><button class="btn sm primary" onclick="openActivity('${c.id}')">SMS / Log</button></td>
+    </tr>`).join('')||'<tr><td colspan="7" class="empty">No follow-ups queued.</td></tr>';
+}
+
+function renderPage(n){
+  renderTopKpis();
+  ({customers:renderCustomers,battery_leads:renderBatteryLeads,referral_leads:renderReferralLeads,bottlenecks:renderBottlenecks,followups:renderFollow,settings:updateStorage})[n]?.();
+}
+
+function updateStorage(){
+  $('#storageInfo').textContent=`${db.customers.length} records saved locally · Last updated: ${db.meta.updatedAt||'—'}`;
+}
+
+function openModal(id){$('#'+id).classList.add('show')}
+function closeModal(id){$('#'+id).classList.remove('show')}
+window.closeModal=closeModal;
+
+function openCustomer(id=''){
+  let c=db.customers.find(x=>x.id===id)||{id:'',project:'',name:'',dateISO:'',addr1:'',suburb:'',state:'',postcode:'',type:'none',manualType:'',solar:0,battery:0,panelModel:'',inverter:'',batteryModel:'',status:'',reason:'',issue:'',price:'',notes:'',stage:'Not contacted',nextFollow:'',manualOpp:'',history:[],rawLines:''};
+  $('#customerModalTitle').textContent=id?`${c.name} (${c.project})`:'Add Customer';
+  $('#customerModalBody').innerHTML=`
+    <form id="customerForm">
+      <div class="formgrid">
+        <div class="field"><label>Project # *</label><input name="project" required value="${esc(c.project)}" ${id?'readonly':''}></div>
+        <div class="field"><label>Customer Name *</label><input name="name" required value="${esc(c.name)}"></div>
+        <div class="field"><label>System Classification Override</label>
+          <select name="manualType">
+            <option value="">Auto (${esc(systemLabel[c.type])})</option>
+            <option value="solar_only" ${c.manualType==='solar_only'?'selected':''}>☀ Solar Only (No Battery)</option>
+            <option value="solar_battery" ${c.manualType==='solar_battery'?'selected':''}>☀+🔋 Solar + Battery</option>
+            <option value="battery_only" ${c.manualType==='battery_only'?'selected':''}>🔋 Battery Only</option>
+          </select>
+        </div>
+        <div class="field"><label>CRM Status</label><input name="status" value="${esc(c.status)}"></div>
+
+        <div class="field span2"><label>Street Address</label><input name="addr1" value="${esc(c.addr1)}"></div>
+        <div class="field"><label>Suburb</label><input name="suburb" value="${esc(c.suburb)}"></div>
+        <div class="field"><label>State</label><input name="state" value="${esc(c.state)}"></div>
+
+        <div class="field"><label>Solar Size (kW)</label><input type="number" step="0.01" name="solar" value="${Number(c.solar)||0}"></div>
+        <div class="field"><label>Battery Size (kWh)</label><input type="number" step="0.01" name="battery" value="${Number(c.battery)||0}"></div>
+        <div class="field"><label>Inverter</label><input name="inverter" value="${esc(c.inverter)}"></div>
+        <div class="field"><label>Battery Model</label><input name="batteryModel" value="${esc(c.batteryModel)}"></div>
+
+        <div class="field span2"><label>Panels</label><input name="panelModel" value="${esc(c.panelModel)}"></div>
+        <div class="field"><label>Call Stage</label><select name="stage">${stages.map(s=>`<option ${c.stage===s?'selected':''}>${s}</option>`).join('')}</select></div>
+        <div class="field"><label>Next Follow-up</label><input type="date" name="nextFollow" value="${esc(c.nextFollow)}"></div>
+
+        <div class="field span4"><label>Notes</label><textarea name="notes" style="min-height:70px">${esc(c.notes)}</textarea></div>
+        ${c.rawLines?`<div class="field span4"><label>Original Pasted CRM Lines (Debug View)</label><textarea readonly style="min-height:70px;font-family:monospace;font-size:11px;background:#f8fafc">${esc(c.rawLines)}</textarea></div>`:''}
+      </div>
+      <div class="btnrow" style="justify-content:space-between;margin-top:14px">
+        <div>${id?'<button type="button" class="btn danger" id="delCust">Delete</button>':''}</div>
+        <div class="btnrow"><button type="button" class="btn" onclick="closeModal('customerModal')">Cancel</button><button class="btn primary">Save</button></div>
+      </div>
+    </form>`;
+  $('#customerForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    let o=Object.fromEntries(new FormData(e.target).entries());
+    o.solar=+o.solar||0;o.battery=+o.battery||0;
+    let ex=db.customers.find(x=>x.id===id);
+    if(ex)Object.assign(ex,o,{updatedAt:new Date().toISOString()});
+    else db.customers.push({...o,id:uid(),type:o.manualType||(o.solar>0&&o.battery>0?'solar_battery':o.solar>0?'solar_only':o.battery>0?'battery_only':'none'),history:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+    save();closeModal('customerModal');renderAll();toast('Saved.');
+  });
+  if(id)$('#delCust').addEventListener('click',()=>{if(confirm('Delete this record?')){db.customers=db.customers.filter(x=>x.id!==id);save();closeModal('customerModal');renderAll()}});
+  openModal('customerModal');
+}
+window.openCustomer=openCustomer;
+
+function openActivity(id){
+  let c=db.customers.find(x=>x.id===id);if(!c)return;
+  const templates=buildSmsTemplates(c), keys=Object.keys(templates);
+  $('#activityTitle').textContent=`${c.name} (${c.project}) — ${systemLabel[effectiveType(c)]}`;
+  $('#activityBody').innerHTML=`
+    <div class="sms-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b style="font-size:12.5px">1-Click SMS (Max 535 chars)</b>
+        <select id="smsTplSelect" style="width:auto;padding:4px 8px;font-size:12px">${keys.map(k=>`<option>${esc(k)}</option>`).join('')}</select>
+      </div>
+      <textarea id="smsPreview" style="min-height:76px;font-size:12.5px">${esc(templates[keys[0]])}</textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+        <span id="smsCharCount" class="small"></span>
+        <button type="button" class="btn sm good" id="copySmsBtn">📋 Copy SMS & Pre-fill Log</button>
+      </div>
+    </div>
+    <div class="chip-row">
+      <button type="button" class="chip" onclick="quickFill('No answer',2,'No answer — retry in 2 days.')">No Answer (+2d)</button>
+      <button type="button" class="chip" onclick="quickFill('SMS Sent',2,'Sent SMS (${esc(opportunity(c))}).')">SMS Sent (+2d)</button>
+      <button type="button" class="chip" onclick="quickFill('Interested',1,'Customer interested! Follow up tomorrow.')">Interested (+1d)</button>
+      <button type="button" class="chip" onclick="quickFill('Quoted',3,'Sent quote. Follow up in 3 days.')">Quoted (+3d)</button>
+      <button type="button" class="chip" onclick="quickFill('Converted',0,'Converted / Deal closed!')">Converted</button>
+      <button type="button" class="chip" onclick="quickFill('Not interested',0,'Not interested.')">Not Interested</button>
+    </div>
+    <form id="activityForm" style="margin-top:8px">
+      <div class="formgrid">
+        <div class="field"><label>Date</label><input type="date" name="date" value="${today()}" required></div>
+        <div class="field"><label>Stage</label><select name="status" id="actStage">${stages.map(s=>`<option ${c.stage===s?'selected':''}>${s}</option>`).join('')}</select></div>
+        <div class="field"><label>Next Callback</label><input type="date" name="nextFollow" id="actFollow" value="${esc(c.nextFollow)}"></div>
+        <div class="field"><label>Action</label><input value="${esc(opportunity(c))}" disabled></div>
+        <div class="field span4"><label>Note *</label><textarea name="note" id="actNote" required style="min-height:65px"></textarea></div>
+      </div>
+      <div class="btnrow" style="justify-content:flex-end;margin-top:10px">
+        <button type="button" class="btn" onclick="closeModal('activityModal')">Cancel</button>
+        <button class="btn primary">Save Log</button>
+      </div>
+    </form>
+    <div class="timeline">${(c.history||[]).map(h=>`<div class="event"><strong>${esc(h.date)} · ${esc(h.status)}</strong><p>${esc(h.note)}</p></div>`).join('')}</div>`;
+  const upd=()=>{let l=$('#smsPreview').value.length,el=$('#smsCharCount');el.className=l<=535?'char-ok':'char-warn';el.textContent=`${l} / 535 chars`};
+  upd();
+  $('#smsPreview').addEventListener('input',upd);
+  $('#smsTplSelect').addEventListener('change',e=>{$('#smsPreview').value=templates[e.target.value]||'';upd()});
+  $('#copySmsBtn').addEventListener('click',()=>{
+    navigator.clipboard?.writeText($('#smsPreview').value);
+    $('#actStage').value='SMS Sent';$('#actFollow').value=addDays(2);$('#actNote').value='Sent SMS: '+$('#smsPreview').value;
+    toast('SMS copied!');
+  });
+  $('#activityForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    let o=Object.fromEntries(new FormData(e.target).entries());
+    c.history=c.history||[];c.history.unshift({date:o.date,status:o.status,note:o.note});
+    c.stage=o.status;c.nextFollow=['Do not contact','Converted','Not interested'].includes(o.status)?'':o.nextFollow;
+    c.updatedAt=new Date().toISOString();save();closeModal('activityModal');renderAll();toast('Logged!');
+  });
+  openModal('activityModal');
+}
+window.openActivity=openActivity;
+window.quickFill=(st,d,n)=>{$('#actStage').value=st;$('#actFollow').value=d>0?addDays(d):'';$('#actNote').value=n};
+
+function runImport(records){
+  let added=0,updated=0,seen=new Set();
+  for(let r of records){
+    let key=r.project.toLowerCase();
+    if(seen.has(key))continue;seen.add(key);
+    let old=db.customers.find(c=>c.project.toLowerCase()===key);
+    if(old){
+      let keep={id:old.id,history:old.history||[],notes:old.notes||'',stage:old.stage||'Not contacted',nextFollow:old.nextFollow||'',manualOpp:old.manualOpp||'',manualType:old.manualType||'',createdAt:old.createdAt};
+      Object.assign(old,r,keep,{updatedAt:new Date().toISOString()});updated++;
+    }else{
+      db.customers.push({...r,id:uid(),history:[],notes:'',stage:'Not contacted',nextFollow:'',manualOpp:'',manualType:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});added++;
+    }
+  }
+  save();$('#rawInput').value='';$('#preview').classList.add('hidden');
+  $('#parseInfo').textContent=`✅ Imported ${added} new & updated ${updated} existing records!`;
+  renderAll();toast(`Done! ${added} added, ${updated} updated.`);
+}
+
+$('#importDirectBtn').addEventListener('click',()=>{
+  let records=parseAll($('#rawInput').value);
+  if(!records.length){toast('No SB/SA# records found in pasted text.');return}
+  runImport(records);
+});
+
+$('#previewBtn').addEventListener('click',()=>{
+  let records=parseAll($('#rawInput').value);
+  $('#preview').classList.remove('hidden');
+  $('#preview').innerHTML=records.length?`
+    <div class="tablewrap" style="max-height:260px">
+      <table><thead><tr><th>Project</th><th>Customer</th><th>Detected System</th><th>Solar / Bat</th><th>Hardware</th><th>Status</th></tr></thead>
+      <tbody>${records.map(r=>`<tr><td><b>${esc(r.project)}</b></td><td>${esc(r.name)}</td><td>${renderSystemBadge(r)}</td><td>${r.solar}kW + ${r.battery}kWh</td><td class="small">${esc([r.panelModel,r.inverter,r.batteryModel].filter(Boolean).join(' | '))}</td><td>${esc(r.status)}</td></tr>`).join('')}</tbody></table>
+    </div>
+    <button class="btn primary" style="margin-top:8px" onclick="document.getElementById('importDirectBtn').click()">Confirm & Save All (${records.length})</button>`
+    :'<div class="notice">No SB/SA# records detected.</div>';
+});
+
+$('#clearPaste').addEventListener('click',()=>{$('#rawInput').value='';$('#preview').classList.add('hidden');$('#parseInfo').textContent=''});
+
+function renderAll(){
+  renderTopKpis();renderCustomers();renderBatteryLeads();renderReferralLeads();renderBottlenecks();renderFollow();updateStorage();
+}
+
+function backupJSON(){download(new Blob([JSON.stringify({version:4,...db},null,2)],{type:'application/json'}),'sunboost-v4-backup_'+stamp()+'.json')}
+window.backupJSON=backupJSON;
+$('#restoreFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(Array.isArray(d.customers)){db.customers=d.customers;save();renderAll();toast('Restored!')}}catch(err){alert(err.message)}e.target.value=''});
+function clearAllData(){if(confirm('⚠️ DELETE ALL DATA? This cannot be undone. Make sure you have downloaded a backup first.')){db.customers=[];save();renderAll()}}
+window.clearAllData=clearAllData;
+
+function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function crc32(bytes){let c=-1;for(let b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^-1)>>>0}
+function u16(n){return[n&255,(n>>>8)&255]}
+function u32(n){return[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
+function zipStore(files){let local=[],central=[],offset=0;const enc=new TextEncoder();for(let [name,content] of files){let n=enc.encode(name),d=enc.encode(content),crc=crc32(d),lh=[0x50,0x4b,3,4,...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0)];local.push(new Uint8Array([...lh,...n,...d]));let ch=[0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset)];central.push(new Uint8Array([...ch,...n]));offset+=lh.length+n.length+d.length}let cs=central.reduce((a,b)=>a+b.length,0),end=new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(offset),...u16(0)]);return new Blob([...local,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xml(s){return String(s??'').replace(/[<>&'"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c]))}
+function sheetXml(headers,rows){let all=[headers,...rows],cols=all[0].length;let colName=n=>{let s='';while(n){let r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s};let body=all.map((row,ri)=>'<row r="'+(ri+1)+'">'+row.map((v,ci)=>{let ref=colName(ci+1)+(ri+1);if(typeof v==='number'&&isFinite(v))return `<c r="${ref}"><v>${v}</v></c>`;return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`}).join('')+'</row>').join('');return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${colName(cols)}${all.length}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><sheetData>${body}</sheetData><autoFilter ref="A1:${colName(cols)}${all.length}"/></worksheet>`}
+
+function exportXlsx(kind){
+  let cs=db.customers;
+  if(kind==='filtered')cs=currentFilteredRows;
+  else if(kind==='battery')cs=cs.filter(c=>effectiveType(c)==='solar_only');
+  else if(kind==='referral')cs=cs.filter(c=>effectiveType(c)==='solar_battery');
+  else if(kind==='bottlenecks')cs=cs.filter(isActiveBottleneck);
+  else if(kind==='followups')cs=cs.filter(c=>c.nextFollow||!['Converted','Not interested','Do not contact'].includes(c.stage));
+  if(!cs.length){alert('No records to export.');return}
+  const cols=[
+    ['Project #',c=>c.project],['Customer',c=>c.name],['Active Date',c=>c.date],
+    ['Address',c=>c.addr1],['Suburb',c=>c.suburb],['State',c=>c.state],['Postcode',c=>c.postcode],
+    ['Has Battery?',c=>effectiveType(c)==='solar_battery'||effectiveType(c)==='battery_only'?'YES':'NO'],
+    ['System Type',c=>systemLabel[effectiveType(c)]],['Solar kW',c=>c.solar],['Battery kWh',c=>c.battery],
+    ['Panels',c=>c.panelModel],['Inverter',c=>c.inverter],['Battery Model',c=>c.batteryModel],
+    ['CRM Status',c=>c.status],['CRM Reason',c=>c.reason],['CRM Issue',c=>c.issue||''],['Price',c=>c.price],
+    ['Recommended Action',c=>opportunity(c)],['Call Stage',c=>c.stage||'Not contacted'],
+    ['Next Follow-up',c=>c.nextFollow],['Last Note',c=>(c.history||[])[0]?.note||c.notes]
+  ];
+  let rows=[cols.map(x=>x[0]),...cs.map(c=>cols.map(x=>x[1](c)))];
+  let files=[['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="SunBoost Customers" sheetId="1" r:id="rId1"/></sheets></workbook>'],['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],['xl/worksheets/sheet1.xml',sheetXml(rows[0],rows.slice(1))]];
+  download(zipStore(files),`sunboost_${kind}_${stamp()}.xlsx`);
+  toast('Excel downloaded!');
+}
+window.exportXlsx=exportXlsx;
+
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+load();renderAll();
+})();
+</script>
+</body>
+</html>
